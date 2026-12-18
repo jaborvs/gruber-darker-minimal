@@ -1,5 +1,5 @@
 # Global settings
-MNML_OK_COLOR="${MNML_OK_COLOR:-2}"
+MNML_OK_COLOR="${MNML_OK_COLOR:-3}"
 MNML_ERR_COLOR="${MNML_ERR_COLOR:-1}"
 
 MNML_USER_CHAR="${MNML_USER_CHAR:-λ}"
@@ -46,7 +46,7 @@ function mnml_cwd {
     local seg_len="${2:-0}"
 
     local _w="%{\e[0m%}"
-    local _g="%{\e[38;5;244m%}"
+    local _g="%{\e[38;5;8m%}"
 
     if [ "$segments" -le 0 ]; then
         segments=0
@@ -121,7 +121,7 @@ function mnml_hg_no_color {
 
 function mnml_uhp {
     local _w="%{\e[0m%}"
-    local _g="%{\e[38;5;244m%}"
+    local _g="%{\e[38;5;8m%}"
     local cwd="%~"
     cwd="${(%)cwd}"
 
@@ -152,7 +152,7 @@ function mnml_err {
 
 function mnml_jobs {
     local _w="%{\e[0m%}"
-    local _g="%{\e[38;5;244m%}"
+    local _g="%{\e[38;5;8m%}"
 
     local job_n="$(jobs | sed -n '$=')"
     if [ "$job_n" -gt 0 ]; then
@@ -163,7 +163,7 @@ function mnml_jobs {
 function mnml_files {
     local _ls="$(env which ls)"
     local _w="%{\e[0m%}"
-    local _g="%{\e[38;5;244m%}"
+    local _g="%{\e[38;5;8m%}"
 
     local a_files="$($_ls -1A | sed -n '$=')"
     local v_files="$($_ls -1 | sed -n '$=')"
@@ -181,7 +181,7 @@ function mnml_files {
 # Magic enter functions
 function mnml_me_dirs {
     local _w="\e[0m"
-    local _g="\e[38;5;244m"
+    local _g="\e[38;5;8m"
 
     if [ "$(dirs -p | sed -n '$=')" -gt 1 ]; then
         local stack="$(dirs)"

@@ -1,45 +1,50 @@
-# MINIMAL
-A minimal and extensible zsh theme.
+# Gruber Darker for minimal
 
-# Screencast
-[![asciicast](https://asciinema.org/a/RZthpXkg9b7KdKRGjySsC83wx.png)](https://asciinema.org/a/RZthpXkg9b7KdKRGjySsC83wx)
+A [Gruber Darker](https://github.com/blazkowolf/gruber-darker.nvim) fork of [subnixr/minimal](https://github.com/subnixr/minimal), a minimal and extensible zsh prompt. The prompt keeps its shape and only changes colour, so it matches a terminal on the same palette.
 
-# Installation
+- Yellow `λ` and clean git branch (colour 3, `#ffdd33` in [gruber-darker-foot](https://github.com/jaborvs/gruber-darker-foot)). Errors stay red (colour 1).
+- Paths, the info line and the directory stack in colour 8, the Gruber grey `#565f73`. Upstream hardcodes the 256-colour grey 244, which no terminal theme can remap.
 
-Manual:  
+Every colour is one of the 16 ANSI slots, so the terminal theme decides the exact hues.
 
-Get a copy of `minimal.zsh` and source it, for example:
+## Install
+
+With [Oh My Zsh](https://ohmyz.sh/):
 
 ```sh
-curl -O ~/minimal.zsh https://raw.githubusercontent.com/subnixr/minimal/master/minimal.zsh
-source ~/minimal.zsh
+git clone https://github.com/jaborvs/gruber-darker-minimal.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/gruber-darker-minimal
+ln -s ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/gruber-darker-minimal/minimal.zsh ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/minimal.zsh-theme
 ```
 
-[Zgen](https://github.com/tarjoilija/zgen):
+Then set `ZSH_THEME="minimal"` in `~/.zshrc` and open a new shell.
+
+Without a framework, source the file from `~/.zshrc`:
+
 ```sh
-zgen load subnixr/minimal
+source /path/to/gruber-darker-minimal/minimal.zsh
 ```
 
-[Antigen](https://github.com/zsh-users/antigen):
-```sh
-antigen bundle subnixr/minimal
-```
+## Related
 
-[Oh My Zsh](https://ohmyz.sh/):
-```sh
-git clone https://github.com/subnixr/minimal.git  ${ZSH_CUSTOM}/themes/minimal
+- [gruber-darker-foot](https://github.com/jaborvs/gruber-darker-foot): the same palette for the foot terminal. With it, colours 3 and 8 come out as Gruber yellow and grey.
+- [gruber-darker-omp](https://github.com/jaborvs/gruber-darker-omp): the same palette for the omp coding agent.
+- [gruber-minimal-obsidian](https://github.com/jaborvs/gruber-minimal-obsidian): a minimal Obsidian theme on the same palette.
+- [gruber-darker-sway](https://github.com/jaborvs/gruber-darker-sway): the same palette for sway window borders and the swaybar.
+- [gruber-darker-waybar](https://github.com/jaborvs/gruber-darker-waybar): the same palette for Waybar.
+- [gruber-darker-mako](https://github.com/jaborvs/gruber-darker-mako): the same palette for mako notifications.
+- [gruber-darker-rofi](https://github.com/jaborvs/gruber-darker-rofi): the same palette for the rofi launcher.
+- [gruber-darker-swaylock](https://github.com/jaborvs/gruber-darker-swaylock): the same palette for the swaylock-effects lock screen.
 
-ln -s ${ZSH_CUSTOM}/themes/minimal/minimal.zsh ${ZSH_CUSTOM}/themes/minimal.zsh-theme
-# then update `ZSH_THEME` to `minimal` in your .zshrc 
-```
+## Credits
 
-[Fig](https://fig.io):
+The prompt is [subnixr/minimal](https://github.com/subnixr/minimal) by subnixr. GPL-3.0, see [LICENSE](LICENSE); this fork keeps the same licence. The palette comes from [blazkowolf/gruber-darker.nvim](https://github.com/blazkowolf/gruber-darker.nvim), based on the Emacs theme by Jason Blevins and its update by rexim.
 
-`minimal` is also available on Fig  
-<a href="https://fig.io/plugins/other/minimal" target="_blank"><img src="https://fig.io/badges/install-with-fig.svg" /></a>
+## Upstream documentation
 
-# Customization and extension
-## Architecture
+The rest of this file is the upstream README, unchanged apart from the default of `MNML_OK_COLOR`.
+
+## Customization and extension
+### Architecture
 Minimal is mostly a collection of *components* (shell functions) on top of a thin layer to ease customization.
 
 There are 3 areas where a component can be rendered:
@@ -49,10 +54,10 @@ There are 3 areas where a component can be rendered:
 
 A component should work in any of the three areas (left, right, info)
 
-## Override default settings
+### Override default settings
 Different components can use these (global) settings:
 
-- `MNML_OK_COLOR`: Color for successful things (default: `2`)
+- `MNML_OK_COLOR`: Color for successful things (default: `3`, yellow)
 - `MNML_ERR_COLOR`: Color for failures (default: `1`)
 - `MNML_BGJOB_MODE`: Mode applied when there are background jobs (default: `4`)
 - `MNML_USER_CHAR`: Character used for unprivileged users (default: `λ`)
@@ -83,8 +88,8 @@ These values can be changed interactively or in any of the init files.
 
 `PROMPT` and `RPROMPT` should be left untouched, as minimal already takes care of them.
 
-## Available components
-### Status
+### Available components
+#### Status
 
 > `λ`
 
@@ -95,7 +100,7 @@ An indicator displaying the following information:
 - last command success: indicator's color is set to `$MNML_OK_COLOR` when the last command was successful, `$MNML_ERR_COLOR` otherwise.
 - background jobs: `$MNML_BGJOB_MODE` is applied to the indicator if at least one job is in background.
 
-### Keymap
+#### Keymap
 
 > `›`
 
@@ -105,7 +110,7 @@ An indicator displaying the current keymap. `$MNML_INSERT_CHAR` is printed when 
 
 It reacts to keymap changes. It should work even if zsh bind mode is not set to `vi`
 
-### Current Working Directrory
+#### Current Working Directrory
 
 > `~`
 
@@ -120,7 +125,7 @@ If `LEN` is not specified or `LEN <= 0` no truncation will be performed on the s
 When a segment length is greater than `LEN`'s value, the first `LEN / 2 - 1` characters are printed, followed by `$MNML_ELLIPSIS_CHAR`, followed by the last `LEN / 2 - 1` characters.
 For example, with `LEN = 8` and `0123456789` as segment, `012..789` is displayed.
 
-### Git branch status
+#### Git branch status
 
 > `master`
 
@@ -128,7 +133,7 @@ For example, with `LEN = 8` and `0123456789` as segment, `012..789` is displayed
 
 Displays the current git's branch, when inside a git repo. Color is set to `$MNML_OK_COLOR` if the branch is clean, `$MNML_ERR_COLOR` if the branch is dirty.
 
-### Mercurial branch status
+#### Mercurial branch status
 
 > `default`
 
@@ -140,7 +145,7 @@ This component is disabled by default on the `MNML_RPROMPT` but if you want to e
 
 If you feel that this component is a little bit slow, you can use the `mnml_hg_no_color` helper component, which doesn't launch a new Python interpreter, so this means no color support if the branch is dirty, this component just show the current branch name.
 
-### User, Hostname & PWD
+#### User, Hostname & PWD
 
 > `user@host:~`
 
@@ -148,7 +153,7 @@ If you feel that this component is a little bit slow, you can use the `mnml_hg_n
 
 Displays the current username, hostname and working directory.
 
-### SSH hostname
+#### SSH hostname
 
 > `host`
 
@@ -156,7 +161,7 @@ Displays the current username, hostname and working directory.
 
 Displays the hostname only if current session is through a SSH connection.
 
-### Python virtual environment
+#### Python virtual environment
 
 > `venv`
 
@@ -164,7 +169,7 @@ Displays the hostname only if current session is through a SSH connection.
 
 Displays the current activated python virtualenv.
 
-### Last command error value
+#### Last command error value
 
 > `1`
 
@@ -172,7 +177,7 @@ Displays the current activated python virtualenv.
 
 Displays the last command exit status only if it is not `0`.
 
-### Background jobs counter
+#### Background jobs counter
 
 > `2&`
 
@@ -180,7 +185,7 @@ Displays the last command exit status only if it is not `0`.
 
 Displays the number of background jobs only if there is at least one.
 
-### Files
+#### Files
 
 > `[5 (2)]`
 
@@ -188,27 +193,27 @@ Displays the number of background jobs only if there is at least one.
 
 Displays the number of visible files, followed by the number of hidden files if any.
 
-## Magic enter functions
-### Directory stack
+### Magic enter functions
+#### Directory stack
 
 **Syntax**: `mnml_me_dirs`
 
 Prints `dirs` output if there is more than `1` directory in the stack.
 
-### Colored `ls`
+#### Colored `ls`
 
 **Syntax**: `mnml_me_ls`
 
 Prints colored `ls` output.
 
-### Condensed git status
+#### Condensed git status
 
 **Syntax**: `mnml_me_git`
 
 Prints a colored and concise `git status`, only when inside a git repo.
 
 
-## Custom components
+### Custom components
 
 Adding functionality is as easy as writing a shell function and adding it to one of the arrays:
 
@@ -229,8 +234,8 @@ MNML_MAGICENTER+=awesome_magicenter
 
 Due to minimal's architecture, if you need the value of the last command exit status (`$?`), `$MNML_LAST_ERR` must be used. `$?` can  still be used to check for errors inside the component.
 
-# Congiguration examples:
-## no UTF-8
+## Congiguration examples:
+### no UTF-8
 
 ```
 MNML_USER_CHAR='$'
@@ -241,7 +246,7 @@ source minimal.zsh
 
 Result (right omitted): `$ >`
 
-## classic bash's prompt
+### classic bash's prompt
 
 ```
 MNML_PROMPT=(mnml_uhp mnml_status mnml_keymap)
@@ -251,7 +256,7 @@ source minimal.zsh
 
 Result: `user@host:~ λ ›          `
 
-## good old days
+### good old days
 
 ```
 MNML_PROMPT=(mnml_status)
@@ -263,6 +268,6 @@ source minimal.zsh
 
 Result: `λ                        `
 
-# Transition from 0.1.0
+## Transition from 0.1.0
 
 Check this [gist](https://gist.github.com/subnixr/ea5a5180ab2c193e6ca1238b4dbbc8bd)
